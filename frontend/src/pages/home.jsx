@@ -65,7 +65,7 @@ function HomeComponent() {
                     </div>
                 </div>
                 <div className='rightPanel'>
-                    <img srcSet='/logo3.png' alt="" />
+                    <img src='/logo512.png' alt="Meetify" />
                 </div>
             </div>
         </>

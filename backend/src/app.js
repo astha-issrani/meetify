@@ -26,13 +26,18 @@ app.get("/home", (req,res)=>{
 });
 
 const start= async()=>{
-    app.set("mongo_user");
-    console.log("MONGO_URI =>", process.env.MONGO_URI);
+    if (!process.env.MONGO_URI) {
+        console.error("Missing MONGO_URI. Create backend/.env (see .env.example).");
+        process.exit(1);
+    }
 
-    const connectionDB=await mongoose.connect(process.env.MONGO_URI);
+    console.log("MONGO_URI =>", process.env.MONGO_URI);
+    await mongoose.connect(process.env.MONGO_URI);
     console.log("Connected to MongoDB");
-    server.listen(app.get("port"),()=>{//to take port from app
-        console.log("server is listening on port 5000");
-    })
+
+    const port = app.get("port");
+    server.listen(port, () => {
+        console.log(`server is listening on port ${port}`);
+    });
 }
 start();

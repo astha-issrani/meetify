@@ -1,7 +1,10 @@
 .landingPageContainer {
   width: 100vw;
   height: 100vh;
-  background: url("/public/background.png");
+  background:
+    radial-gradient(ellipse at 20% 20%, rgba(217, 117, 0, 0.35), transparent 45%),
+    radial-gradient(ellipse at 80% 10%, rgba(255, 152, 57, 0.2), transparent 40%),
+    linear-gradient(160deg, #050b18 0%, #0f1c33 45%, #1a0f08 100%);
   background-repeat: no-repeat;
   background-size: cover;
   color: white;
